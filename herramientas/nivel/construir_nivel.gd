@@ -11,6 +11,16 @@ const TEXTURA_TILESET: String = "res://assets/sprites/tileset/tileset_bosque_mar
 const TAMANO_TILE: int = 16
 const ANCHO_TILES: int = 240
 const COLOR_FONDO: Color = Color(0.18, 0.231, 0.196)
+## Capas del fondo con paralaje (herramientas/arte/generar_fondos.py): [archivo, velocidad horizontal, z_index].
+## Una velocidad menor hace que la capa se vea más lejos. Cada tira mide 640 x 220 y su borde inferior
+## queda en y = 440, el borde de abajo de la cámara.
+const CAPAS_FONDO: Array = [
+	["res://assets/sprites/fondo/fondo_lejano.png", 0.15, -9],
+	["res://assets/sprites/fondo/fondo_medio.png", 0.35, -8],
+	["res://assets/sprites/fondo/fondo_cercano.png", 0.6, -7],
+]
+const ANCHO_CAPA_FONDO: float = 640.0
+const Y_CAPA_FONDO: float = 220.0
 
 const PASTO: Vector2i = Vector2i(0, 0)
 const TIERRA: Vector2i = Vector2i(0, 1)
@@ -99,6 +109,7 @@ func _ready() -> void:
 	fondo.size = Vector2(ANCHO_TILES * TAMANO_TILE + 400, 900)
 	fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_agregar(raiz, raiz, fondo)
+	_agregar_paralaje(raiz)
 
 	var decoracion := TileMapLayer.new()
 	decoracion.name = "Decoracion"
@@ -158,6 +169,27 @@ func _crear_tileset() -> TileSet:
 		fuente.create_tile(coordenada)
 	ResourceSaver.save(tileset, RUTA_TILESET)
 	return load(RUTA_TILESET)
+
+
+func _agregar_paralaje(raiz: Node) -> void:
+	for i: int in CAPAS_FONDO.size():
+		var datos: Array = CAPAS_FONDO[i]
+		if not ResourceLoader.exists(datos[0]):
+			print("  (omitida, falta la textura) ", datos[0])
+			continue
+		var capa := Parallax2D.new()
+		capa.name = "FondoCapa%d" % (i + 1)
+		capa.scroll_scale = Vector2(datos[1], 1.0)
+		capa.repeat_size = Vector2(ANCHO_CAPA_FONDO, 0.0)
+		capa.repeat_times = 2
+		capa.z_index = datos[2]
+		_agregar(raiz, raiz, capa)
+		var imagen := Sprite2D.new()
+		imagen.name = "Imagen"
+		imagen.texture = load(datos[0])
+		imagen.centered = false
+		imagen.position = Vector2(0.0, Y_CAPA_FONDO)
+		_agregar(raiz, capa, imagen)
 
 
 func _pintar_terreno(capa: TileMapLayer) -> void:
