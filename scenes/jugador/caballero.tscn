@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/jugador/caballero.gd" id="1_caballero"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/caballero/caballero_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scripts/efectos/camara_sacudida.gd" id="3_camara"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
 size = Vector2(10, 20)
@@ -51,6 +52,7 @@ one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
+script = ExtResource("3_camara")
 
 [connection signal="body_entered" from="AreaEspada" to="." method="_on_area_espada_body_entered"]
 [connection signal="timeout" from="TimerDash" to="." method="_on_timer_dash_timeout"]

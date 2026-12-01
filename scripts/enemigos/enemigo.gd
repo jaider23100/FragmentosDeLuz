@@ -4,6 +4,9 @@ extends CharacterBody2D
 ##
 ## Las clases hijas implementan [method _mover] con su comportamiento propio.
 
+## Partículas que suelta al ser vencido (HU-29).
+const HUMO: PackedScene = preload("res://scenes/efectos/humo_sombra.tscn")
+
 ## Golpes de espada necesarios para derrotar al enemigo (RN-05).
 @export var vida_maxima: int = 1
 
@@ -34,9 +37,13 @@ func recibir_golpe() -> void:
 		_al_recibir_golpe()
 
 
-## Suma los puntos del enemigo derrotado (RN-04) y lo elimina del nivel.
+## Suma los puntos del enemigo derrotado (RN-04), suelta humo de sombra (HU-29) y lo elimina del nivel.
 func morir() -> void:
 	EstadoJuego.registrar_enemigo_derrotado()
+	if get_parent() != null:
+		var humo: HumoSombra = HUMO.instantiate()
+		humo.position = position
+		get_parent().add_child(humo)
 	queue_free()
 
 
