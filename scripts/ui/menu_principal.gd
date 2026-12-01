@@ -1,6 +1,6 @@
 class_name MenuPrincipal
 extends Control
-## Menú principal: iniciar partida, opciones, créditos y salir; muestra el mejor puntaje (RF-18, RF-19).
+## Menú principal: iniciar partida, opciones, puntuaciones, créditos y salir; muestra el mejor puntaje (RF-18, RF-19, HU-31).
 
 @onready var _boton_jugar: Button = %BotonJugar
 @onready var _boton_opciones: Button = %BotonOpciones
@@ -27,6 +27,10 @@ func _on_boton_opciones_pressed() -> void:
 func _on_opciones_cerrado() -> void:
 	_contenedor.visible = true
 	_boton_opciones.grab_focus()
+
+
+func _on_boton_puntuaciones_pressed() -> void:
+	GestorEscenas.cambiar_escena(GestorEscenas.PUNTUACIONES)
 
 
 func _on_boton_creditos_pressed() -> void:
