@@ -42,6 +42,10 @@ const VELOCIDAD_MAXIMA_VIENTO: float = 120.0
 @export var empuje_herido: Vector2 = Vector2(120.0, -150.0)
 ## Duración del estado HERIDO (retroceso), en segundos (RF-05).
 @export var duracion_herido: float = 0.3
+## Tiempo de coyote: segundos después de dejar un borde en los que todavía se puede saltar (HU-25).
+@export var tiempo_coyote: float = 0.1
+## Búfer de salto: segundos que se recuerda un salto pulsado antes de tocar el suelo (HU-25).
+@export var tiempo_buffer_salto: float = 0.12
 
 var estado: Estado = Estado.QUIETO
 var saltos_aereos_restantes: int = 1
@@ -57,6 +61,8 @@ var _dash_usado_en_aire: bool = false
 var _enfriamiento_ataque_restante: float = 0.0
 var _enemigos_golpeados: Array[Node2D] = []
 var _tiempo_parpadeo: float = 0.0
+var _coyote_restante: float = 0.0
+var _buffer_salto_restante: float = 0.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _area_espada: Area2D = $AreaEspada
@@ -92,10 +98,12 @@ func _physics_process(delta: float) -> void:
 	_actualizar_estado_por_fisica()
 
 
-## Salta desde el suelo. Devuelve true si se ejecutó (RF-01).
+## Salta desde el suelo, o en el aire si todavía dura el tiempo de coyote. Devuelve true si se ejecutó (RF-01, HU-25).
 func saltar() -> bool:
-	if not is_on_floor() or not _puede_actuar():
+	if not (is_on_floor() or _coyote_restante > 0.0) or not _puede_actuar():
 		return false
+	_coyote_restante = 0.0
+	_buffer_salto_restante = 0.0
 	velocity.y = -velocidad_salto
 	cambiar_estado(Estado.SALTANDO)
 	GestorAudio.reproducir_efecto("salto")
@@ -177,6 +185,27 @@ func quitar_viento() -> void:
 	fuerza_viento = 0.0
 
 
+## Responde a la tecla de salto: salto desde el suelo (o con coyote), doble salto en el aire o,
+## si ninguno es posible, guarda el pulso en el búfer para saltar al aterrizar (HU-25).
+func pulsar_salto() -> void:
+	if is_on_floor() or _coyote_restante > 0.0:
+		saltar()
+	elif not doble_salto():
+		_buffer_salto_restante = tiempo_buffer_salto
+
+
+## Avanza los tiempos de coyote y del búfer [param delta] segundos; [param en_suelo] indica si
+## el caballero está apoyado. Si hay un salto en el búfer y está en el suelo, salta (HU-25).
+func actualizar_ayudas_salto(delta: float, en_suelo: bool) -> void:
+	if en_suelo:
+		_coyote_restante = tiempo_coyote
+	else:
+		_coyote_restante = maxf(_coyote_restante - delta, 0.0)
+	_buffer_salto_restante = maxf(_buffer_salto_restante - delta, 0.0)
+	if en_suelo and _buffer_salto_restante > 0.0:
+		saltar()
+
+
 ## Cambia el estado actual de la máquina de estados y su animación.
 func cambiar_estado(nuevo: Estado) -> void:
 	if estado == nuevo:
@@ -197,11 +226,9 @@ func _procesar_movimiento(delta: float) -> void:
 		velocity.y += (gravedad - fuerza_viento) * delta
 	if fuerza_viento > 0.0:
 		velocity.y = maxf(velocity.y, -VELOCIDAD_MAXIMA_VIENTO)
+	actualizar_ayudas_salto(delta, is_on_floor())
 	if Input.is_action_just_pressed("saltar"):
-		if is_on_floor():
-			saltar()
-		else:
-			doble_salto()
+		pulsar_salto()
 	elif Input.is_action_just_released("saltar") and velocity.y < 0.0:
 		velocity.y *= 0.5
 	if Input.is_action_just_pressed("dash"):

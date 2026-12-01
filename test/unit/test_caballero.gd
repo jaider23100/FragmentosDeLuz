@@ -22,6 +22,37 @@ func test_doble_salto_solo_una_vez_en_el_aire() -> void:
 	assert_false(_caballero.doble_salto(), "RF-02: no hay tercer salto")
 
 
+func test_tiempo_de_coyote_permite_saltar_poco_despues_de_dejar_el_borde() -> void:
+	assert_false(_caballero.saltar(), "En el aire y sin coyote no hay salto desde el suelo")
+	_caballero.actualizar_ayudas_salto(0.016, true)  # estaba en el suelo
+	_caballero.actualizar_ayudas_salto(0.05, false)  # dejó el borde hace 0,05 s
+	assert_true(_caballero.saltar(), "HU-25: dentro de los 0,1 s de coyote todavía salta")
+	assert_eq(_caballero.velocity.y, -_caballero.velocidad_salto)
+
+
+func test_el_coyote_se_acaba_a_los_0_1_segundos() -> void:
+	_caballero.actualizar_ayudas_salto(0.016, true)
+	_caballero.actualizar_ayudas_salto(_caballero.tiempo_coyote + 0.01, false)
+	assert_false(_caballero.saltar(), "HU-25: pasado el tiempo de coyote ya no salta")
+
+
+func test_bufer_de_salto_salta_al_aterrizar() -> void:
+	_caballero.saltos_aereos_restantes = 0  # ya usó el doble salto
+	_caballero.pulsar_salto()
+	assert_ne(_caballero.estado, Caballero.Estado.SALTANDO, "En el aire, sin saltos, solo queda guardado")
+	_caballero.actualizar_ayudas_salto(0.05, true)  # aterriza 0,05 s después
+	assert_eq(_caballero.estado, Caballero.Estado.SALTANDO, "HU-25: el salto guardado se ejecuta al tocar el suelo")
+	assert_eq(_caballero.velocity.y, -_caballero.velocidad_salto)
+
+
+func test_bufer_de_salto_caduca() -> void:
+	_caballero.saltos_aereos_restantes = 0
+	_caballero.pulsar_salto()
+	_caballero.actualizar_ayudas_salto(_caballero.tiempo_buffer_salto + 0.01, false)
+	_caballero.actualizar_ayudas_salto(0.016, true)
+	assert_ne(_caballero.estado, Caballero.Estado.SALTANDO, "HU-25: tras 0,12 s el pulso se olvida")
+
+
 func test_dash_en_el_aire_solo_una_vez_por_salto() -> void:
 	assert_true(_caballero.dash(), "RF-03: primer dash en el aire")
 	assert_eq(_caballero.estado, Caballero.Estado.DASH)
