@@ -12,12 +12,14 @@ func before_each() -> void:
 	EstadoJuego.reiniciar()
 	# La victoria registra el récord: se usa un archivo de prueba para no tocar el guardado real.
 	GestorGuardado.ruta = RUTA_PRUEBA
-	GestorGuardado.mejor_puntaje = 0
+	GestorGuardado.ruta_anterior = ""
+	GestorGuardado.puntuaciones.clear()
 
 
 func after_each() -> void:
 	DirAccess.remove_absolute(RUTA_PRUEBA)
 	GestorGuardado.ruta = GestorGuardado.RUTA
+	GestorGuardado.ruta_anterior = GestorGuardado.RUTA_ANTERIOR
 	GestorGuardado.cargar()
 	GestorAudio.aplicar_volumen("Musica", GestorGuardado.volumen_musica)
 	GestorAudio.aplicar_volumen("SFX", GestorGuardado.volumen_efectos)
