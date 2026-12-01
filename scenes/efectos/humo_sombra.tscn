@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/efectos/humo_sombra.gd" id="1_humo"]
+
+[node name="HumoSombra" type="CPUParticles2D"]
+z_index = 1
+emitting = false
+amount = 16
+lifetime = 0.55
+one_shot = true
+explosiveness = 0.9
+emission_shape = 1
+emission_sphere_radius = 4.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -40)
+initial_velocity_min = 20.0
+initial_velocity_max = 55.0
+damping_min = 30.0
+damping_max = 60.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.541, 0.416, 0.69, 1)
+script = ExtResource("1_humo")
