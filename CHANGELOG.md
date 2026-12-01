@@ -6,6 +6,21 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.1.0] - 2026-12-01
+
+### Añadido
+- Fundido a negro de 0,25 s entre pantallas; un segundo clic durante el fundido no abre otra pantalla (HU-24).
+- Tiempo de coyote de 0,1 s y búfer de salto de 0,12 s (HU-25).
+- Fondo del bosque con paralaje en tres capas de arte propio (HU-26).
+- Halo de luz que late en los fragmentos y se enciende en el estandarte y en el altar (HU-28).
+- Sacudida de cámara al perder un corazón y humo de sombra al vencer un enemigo (HU-29).
+- Guardado en `user://partida.cfg` con el nivel desbloqueado y las cinco mejores puntuaciones; migra el `config.cfg` de la versión 1.0.0 sin borrarlo (HU-30).
+- Pantalla de tabla de puntuaciones desde el menú principal (HU-31).
+
+### Cambiado
+- El bus de audio `Efectos` pasa a llamarse `SFX`; los buses `Musica` y `SFX` envían a `Master` (HU-27).
+- El mejor puntaje del menú es ahora el primero de la tabla de puntuaciones.
+
 ## [1.0.0] - 2026-10-23
 
 ### Añadido
