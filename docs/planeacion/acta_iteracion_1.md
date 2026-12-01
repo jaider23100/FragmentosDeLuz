@@ -81,4 +81,4 @@ El fundido (HU-24), el paralaje (HU-26) y el halo (HU-28) se **prototiparon el 2
 
 ## Cierre (se diligencia al terminar la iteración)
 
-Terminado: __ puntos · Desviación: __ · Causa: __
+Terminado: 21 de 21 puntos (HU-24 a HU-31) · Desviación: 0 · Release `v1.1.0` publicada el 2026-12-01 con el ejecutable. PR: #58 a #66.
