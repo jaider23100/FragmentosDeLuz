@@ -12,6 +12,7 @@ const FINAL: String = "res://scenes/narrativa/final.tscn"
 const VICTORIA: String = "res://scenes/ui/victoria.tscn"
 const DERROTA: String = "res://scenes/ui/derrota.tscn"
 const CREDITOS: String = "res://scenes/ui/creditos.tscn"
+const PUNTUACIONES: String = "res://scenes/ui/puntuaciones.tscn"
 
 ## Segundos que tarda la pantalla en oscurecerse (y lo mismo en aclararse).
 const DURACION_FUNDIDO: float = 0.25
