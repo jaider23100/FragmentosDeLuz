@@ -60,7 +60,7 @@ func _on_corazones_cambiados(corazones: int) -> void:
 
 
 func _on_fragmentos_cambiados(fragmentos: int, animar: bool = true) -> void:
-	_etiqueta_fragmentos.text = "%d/%d" % [fragmentos, EstadoJuego.TOTAL_FRAGMENTOS]
+	_etiqueta_fragmentos.text = "%d/%d" % [fragmentos, EstadoJuego.total_objetivos]
 	if animar and fragmentos > 0:
 		_etiqueta_fragmentos.pivot_offset = _etiqueta_fragmentos.size / 2.0
 		var animacion: Tween = create_tween()
