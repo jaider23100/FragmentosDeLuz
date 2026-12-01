@@ -20,7 +20,7 @@ func after_each() -> void:
 	GestorGuardado.ruta = GestorGuardado.RUTA
 	GestorGuardado.cargar()
 	GestorAudio.aplicar_volumen("Musica", GestorGuardado.volumen_musica)
-	GestorAudio.aplicar_volumen("Efectos", GestorGuardado.volumen_efectos)
+	GestorAudio.aplicar_volumen("SFX", GestorGuardado.volumen_efectos)
 
 
 func test_victoria_muestra_el_puntaje_final_con_bono() -> void:
@@ -39,4 +39,4 @@ func test_opciones_silencia_la_musica_sin_afectar_los_efectos() -> void:
 	opciones.abrir()
 	opciones.get_node("%SliderMusica").value = 0.0
 	assert_true(AudioServer.is_bus_mute(AudioServer.get_bus_index("Musica")), "HU-20: música al 0 % queda en silencio")
-	assert_false(AudioServer.is_bus_mute(AudioServer.get_bus_index("Efectos")), "HU-20: los efectos siguen sonando")
+	assert_false(AudioServer.is_bus_mute(AudioServer.get_bus_index("SFX")), "HU-20: los efectos siguen sonando")

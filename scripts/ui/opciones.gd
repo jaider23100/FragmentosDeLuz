@@ -16,7 +16,7 @@ signal cerrado
 ## Muestra el panel con los sliders en el volumen actual de cada bus.
 func abrir() -> void:
 	_slider_musica.set_value_no_signal(GestorAudio.obtener_volumen("Musica"))
-	_slider_efectos.set_value_no_signal(GestorAudio.obtener_volumen("Efectos"))
+	_slider_efectos.set_value_no_signal(GestorAudio.obtener_volumen("SFX"))
 	_actualizar_etiquetas()
 	visible = true
 	_slider_musica.grab_focus()
@@ -33,7 +33,7 @@ func _on_slider_musica_value_changed(valor: float) -> void:
 
 
 func _on_slider_efectos_value_changed(valor: float) -> void:
-	GestorAudio.aplicar_volumen("Efectos", valor)
+	GestorAudio.aplicar_volumen("SFX", valor)
 	GestorAudio.reproducir_efecto("boton")
 	_actualizar_etiquetas()
 

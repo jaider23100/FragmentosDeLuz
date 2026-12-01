@@ -40,12 +40,12 @@ func _ready() -> void:
 	add_child(_reproductor_musica)
 	for i: int in CANALES_EFECTOS:
 		var canal := AudioStreamPlayer.new()
-		canal.bus = &"Efectos"
+		canal.bus = &"SFX"
 		add_child(canal)
 		_efectos.append(canal)
 	# El volumen inicial es el guardado (GestorGuardado se carga antes que este autoload).
 	aplicar_volumen("Musica", GestorGuardado.volumen_musica)
-	aplicar_volumen("Efectos", GestorGuardado.volumen_efectos)
+	aplicar_volumen("SFX", GestorGuardado.volumen_efectos)
 	EstadoJuego.fase_cambiada.connect(_on_fase_cambiada)
 	get_tree().node_added.connect(_on_nodo_agregado)
 	reproducir_musica("menu")
