@@ -10,6 +10,7 @@ const CUADRO_ACTIVO: int = 1
 var activado: bool = false
 
 @onready var _sprite: Sprite2D = $Sprite2D
+@onready var _halo: Halo = $Halo
 
 
 func _ready() -> void:
@@ -23,6 +24,7 @@ func activar() -> void:
 	activado = true
 	EstadoJuego.activar_checkpoint(global_position)
 	_sprite.frame = CUADRO_ACTIVO
+	_halo.encender()
 	GestorAudio.reproducir_efecto("checkpoint")
 
 

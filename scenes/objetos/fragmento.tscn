@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/objetos/fragmento.gd" id="1_fragmento"]
 [ext_resource type="Texture2D" path="res://assets/sprites/objetos/fragmento.png" id="2_textura"]
+[ext_resource type="PackedScene" path="res://scenes/efectos/halo.tscn" id="3_halo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
 size = Vector2(10, 10)
@@ -18,5 +19,8 @@ hframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_area")
+
+[node name="Halo" parent="Sprite2D" instance=ExtResource("3_halo")]
+intensidad = 0.55
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

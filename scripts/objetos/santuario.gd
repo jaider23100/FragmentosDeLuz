@@ -11,6 +11,7 @@ const CUADRO_RESTAURADO: int = 1
 var restaurado: bool = false
 
 @onready var _sprite: Sprite2D = $Sprite2D
+@onready var _halo: Halo = $Halo
 
 
 func _ready() -> void:
@@ -28,6 +29,7 @@ func intentar_restaurar() -> bool:
 		return false
 	restaurado = true
 	_sprite.frame = CUADRO_RESTAURADO
+	_halo.encender()
 	EstadoJuego.completar_nivel()
 	return true
 
