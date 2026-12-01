@@ -47,7 +47,7 @@ func _on_boton_continuar_pressed() -> void:
 
 
 func _on_boton_reiniciar_pressed() -> void:
-	GestorEscenas.cambiar_escena(GestorEscenas.NIVEL)
+	GestorEscenas.cambiar_escena(GestorEscenas.ruta_nivel_actual())
 
 
 func _on_boton_salir_pressed() -> void:

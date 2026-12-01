@@ -1,5 +1,6 @@
 extends Node
-## Cambia entre las pantallas del juego con rutas centralizadas (autoload GestorEscenas).
+## Cambia entre las pantallas del juego con rutas centralizadas y lleva la progresión entre niveles
+## (autoload GestorEscenas, HU-32).
 ##
 ## Cada cambio hace un fundido a negro: la pantalla se oscurece, se carga la escena nueva y se aclara.
 ## Mientras dura el fundido el juego queda en pausa y no se acepta otro cambio, para que dos botones
@@ -21,6 +22,10 @@ const CAPA_FUNDIDO: int = 100
 
 ## true mientras hay un fundido en curso.
 var en_transicion: bool = false
+## Escenas de los niveles de la campaña, en orden (el nivel 1 es el primero).
+var niveles: Array[String] = [NIVEL]
+## Nivel que se está jugando (1 a niveles.size()).
+var nivel_actual: int = 1
 
 var _capa: CanvasLayer
 var _velo: ColorRect
@@ -59,7 +64,36 @@ func cambiar_escena(ruta: String) -> void:
 ## Reinicia el estado de la partida y abre la primera pantalla del juego (CU-01).
 func iniciar_partida() -> void:
 	EstadoJuego.reiniciar()
+	nivel_actual = 1
 	cambiar_escena(INTRO)
+
+
+## Ruta de la escena del nivel que se está jugando (la usan Reintentar y Reiniciar).
+func ruta_nivel_actual() -> String:
+	return niveles[clampi(nivel_actual, 1, niveles.size()) - 1]
+
+
+## Empieza el nivel [param numero] con una campaña nueva (0 puntos), desde Continuar o Seleccionar nivel.
+func cargar_nivel(numero: int) -> void:
+	EstadoJuego.reiniciar()
+	nivel_actual = clampi(numero, 1, niveles.size())
+	cambiar_escena(ruta_nivel_actual())
+
+
+## Escena que sigue al completar el nivel actual: el siguiente nivel o, tras el último, el final.
+func destino_tras_nivel() -> String:
+	if nivel_actual < niveles.size():
+		return niveles[nivel_actual]
+	return FINAL
+
+
+## Registra el nivel completado: desbloquea y guarda el siguiente (RN-12) y pasa a la escena que sigue.
+func completar_nivel_actual() -> void:
+	var destino: String = destino_tras_nivel()
+	if nivel_actual < niveles.size():
+		nivel_actual += 1
+		GestorGuardado.desbloquear_nivel(nivel_actual)
+	cambiar_escena(destino)
 
 
 func _cargar(ruta: String) -> void:
