@@ -188,6 +188,24 @@ def plataforma() -> Image.Image:
     return imagen
 
 
+def lampara(encendida: bool) -> Image.Image:
+    """Lámpara de cristal de 16x24 (HU-34): farol de hierro sobre un poste; encendida, el cristal brilla."""
+    imagen = Image.new("RGBA", (16, 24), (0, 0, 0, 0))
+    d = ImageDraw.Draw(imagen)
+    d.rectangle([7, 12, 8, 23], fill=COLORES["O"])
+    d.rectangle([4, 22, 11, 23], fill=COLORES["O"])
+    d.polygon([(4, 3), (11, 3), (12, 12), (3, 12)], fill=COLORES["O"])
+    d.rectangle([5, 4, 10, 11], fill=COLORES["p"])
+    d.line([(6, 0), (9, 0)], fill=COLORES["O"])
+    d.line([(5, 1), (10, 2)], fill=COLORES["O"])
+    if encendida:
+        d.polygon([(7, 5), (9, 7), (8, 10), (6, 7)], fill=COLORES["E"])
+        imagen.putpixel((7, 6), COLORES["W"] + (255,))
+    else:
+        d.polygon([(7, 5), (9, 7), (8, 10), (6, 7)], outline=COLORES["e"])
+    return imagen
+
+
 def tira(cuadros: list[Image.Image]) -> Image.Image:
     ancho, alto = cuadros[0].size
     hoja = Image.new("RGBA", (ancho * len(cuadros), alto), (0, 0, 0, 0))
@@ -208,6 +226,7 @@ def main() -> None:
         "roca": [roca()],
         "santuario": [santuario(False), santuario(True)],
         "plataforma": [plataforma()],
+        "lampara": [lampara(False), lampara(True)],
     }
     for nombre, cuadros in objetos.items():
         tira(cuadros).save(salida / f"{nombre}.png")
