@@ -6,6 +6,20 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [1.2.0] - 2026-12-02
+
+### Añadido
+- Estructura de varios niveles: clase base `Nivel`, progresión con desbloqueo guardado y puntaje acumulado de la campaña (HU-32).
+- Plataformas móviles (`AnimatableBody2D`) que transportan al caballero (HU-33).
+- Lámparas de cristal: cuentan como objetivo del nivel y la cueva se aclara con cada una (HU-34).
+- Nivel 2 · Cuevas de Valdoria con 3 lámparas, plataformas móviles, viento, enemigos y una salida que solo abre con las 3 lámparas (HU-35).
+- Pantalla de historia entre el nivel 1 y el 2 (HU-36).
+- Botones Continuar y Seleccionar nivel en el menú principal, con los niveles desbloqueados (HU-37).
+
+### Cambiado
+- Al terminar el nivel 1 ya no aparece el final: la historia continúa hacia las cuevas. El final se muestra después del último nivel.
+- El generador de niveles lee un archivo de datos por nivel; el nivel 1 no cambia.
+
 ## [1.1.0] - 2026-12-01
 
 ### Añadido
