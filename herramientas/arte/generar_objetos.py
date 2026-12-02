@@ -238,6 +238,21 @@ def plataforma_fragil() -> Image.Image:
     return imagen
 
 
+def orbe(cuadro: int) -> Image.Image:
+    """Orbe de sombra de 10x10 (HU-39): esfera violeta con un núcleo que late entre dos cuadros."""
+    imagen = Image.new("RGBA", (10, 10), (0, 0, 0, 0))
+    d = ImageDraw.Draw(imagen)
+    violeta, oscuro, claro = (138, 106, 176), (59, 35, 80), (214, 190, 240)
+    d.ellipse([0, 0, 9, 9], fill=oscuro)
+    d.ellipse([1, 1, 8, 8], fill=violeta)
+    if cuadro == 0:
+        d.ellipse([3, 3, 6, 6], fill=claro)
+    else:
+        d.ellipse([2, 2, 7, 7], fill=claro)
+        d.point((4, 4), fill=(255, 255, 255))
+    return imagen
+
+
 def tira(cuadros: list[Image.Image]) -> Image.Image:
     ancho, alto = cuadros[0].size
     hoja = Image.new("RGBA", (ancho * len(cuadros), alto), (0, 0, 0, 0))
@@ -261,6 +276,7 @@ def main() -> None:
         "lampara": [lampara(False), lampara(True)],
         "puerta": [puerta(False), puerta(True)],
         "plataforma_fragil": [plataforma_fragil()],
+        "orbe": [orbe(0), orbe(1)],
     }
     for nombre, cuadros in objetos.items():
         tira(cuadros).save(salida / f"{nombre}.png")
