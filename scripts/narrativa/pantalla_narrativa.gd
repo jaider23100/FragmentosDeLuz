@@ -23,6 +23,8 @@ var _animacion: Tween = null
 
 func _ready() -> void:
 	_mostrar(0)
+	# Mientras se lee la historia, la escena siguiente se carga en segundo plano (HU-44).
+	GestorEscenas.precargar(escena_siguiente)
 
 
 func _unhandled_input(evento: InputEvent) -> void:
