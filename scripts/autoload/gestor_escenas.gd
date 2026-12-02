@@ -12,6 +12,7 @@ const NIVEL: String = "res://scenes/niveles/nivel_bosque.tscn"
 const NIVEL_CUEVAS: String = "res://scenes/niveles/nivel_cuevas.tscn"
 const HACIA_CUEVAS: String = "res://scenes/narrativa/hacia_cuevas.tscn"
 const NIVEL_TORRE: String = "res://scenes/niveles/nivel_torre.tscn"
+const HACIA_TORRE: String = "res://scenes/narrativa/hacia_torre.tscn"
 const FINAL: String = "res://scenes/narrativa/final.tscn"
 const VICTORIA: String = "res://scenes/ui/victoria.tscn"
 const DERROTA: String = "res://scenes/ui/derrota.tscn"
@@ -30,7 +31,7 @@ var en_transicion: bool = false
 var niveles: Array[String] = [NIVEL, NIVEL_CUEVAS, NIVEL_TORRE]
 ## Pantalla narrativa que se muestra antes de un nivel al llegar desde el anterior (HU-36).
 ## Clave: número del nivel que empieza. La pantalla abre ese nivel al terminar.
-var narrativas_previas: Dictionary = {2: HACIA_CUEVAS}
+var narrativas_previas: Dictionary = {2: HACIA_CUEVAS, 3: HACIA_TORRE}
 ## Nivel que se está jugando (1 a niveles.size()).
 var nivel_actual: int = 1
 
