@@ -9,6 +9,7 @@ extends Node
 const MENU: String = "res://scenes/ui/menu_principal.tscn"
 const INTRO: String = "res://scenes/narrativa/intro.tscn"
 const NIVEL: String = "res://scenes/niveles/nivel_bosque.tscn"
+const NIVEL_CUEVAS: String = "res://scenes/niveles/nivel_cuevas.tscn"
 const FINAL: String = "res://scenes/narrativa/final.tscn"
 const VICTORIA: String = "res://scenes/ui/victoria.tscn"
 const DERROTA: String = "res://scenes/ui/derrota.tscn"
@@ -24,7 +25,7 @@ const CAPA_FUNDIDO: int = 100
 ## true mientras hay un fundido en curso.
 var en_transicion: bool = false
 ## Escenas de los niveles de la campaña, en orden (el nivel 1 es el primero).
-var niveles: Array[String] = [NIVEL]
+var niveles: Array[String] = [NIVEL, NIVEL_CUEVAS]
 ## Nivel que se está jugando (1 a niveles.size()).
 var nivel_actual: int = 1
 

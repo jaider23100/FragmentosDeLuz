@@ -206,6 +206,26 @@ def lampara(encendida: bool) -> Image.Image:
     return imagen
 
 
+def puerta(abierta: bool) -> Image.Image:
+    """Salida de las cuevas de 32x32 (HU-35): arco de piedra con rejas; abierta deja ver la luz de afuera."""
+    imagen = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    d = ImageDraw.Draw(imagen)
+    d.rectangle([2, 6, 29, 31], fill=COLORES["O"])
+    d.rectangle([3, 7, 28, 31], fill=COLORES["p"])
+    d.arc([2, 0, 29, 14], 180, 360, fill=COLORES["O"], width=3)
+    d.arc([3, 1, 28, 13], 180, 360, fill=COLORES["Q"], width=1)
+    d.rectangle([7, 9, 24, 31], fill=COLORES["O"])
+    if abierta:
+        d.rectangle([8, 10, 23, 31], fill=COLORES["A"])
+        d.rectangle([10, 14, 21, 31], fill=COLORES["W"])
+    else:
+        d.rectangle([8, 10, 23, 31], fill=(20, 22, 30))
+        for x in range(9, 24, 4):
+            d.line([(x, 10), (x, 31)], fill=COLORES["P"])
+        d.line([(8, 18), (23, 18)], fill=COLORES["P"])
+    return imagen
+
+
 def tira(cuadros: list[Image.Image]) -> Image.Image:
     ancho, alto = cuadros[0].size
     hoja = Image.new("RGBA", (ancho * len(cuadros), alto), (0, 0, 0, 0))
@@ -227,6 +247,7 @@ def main() -> None:
         "santuario": [santuario(False), santuario(True)],
         "plataforma": [plataforma()],
         "lampara": [lampara(False), lampara(True)],
+        "puerta": [puerta(False), puerta(True)],
     }
     for nombre, cuadros in objetos.items():
         tira(cuadros).save(salida / f"{nombre}.png")

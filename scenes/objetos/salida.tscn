@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/santuario.gd" id="1_salida"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/puerta.png" id="2_textura"]
+[ext_resource type="PackedScene" path="res://scenes/efectos/halo.tscn" id="3_halo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+size = Vector2(24, 32)
+
+[node name="Salida" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_salida")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -16)
+texture = ExtResource("2_textura")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_area")
+
+[node name="Halo" parent="." instance=ExtResource("3_halo")]
+position = Vector2(0, -14)
+color = Color(1, 0.925, 0.627, 1)
+intensidad = 0.7
+escala_base = 1.6
+amplitud_pulso = 0.08
+velocidad_pulso = 2.0
+encendido = false
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
