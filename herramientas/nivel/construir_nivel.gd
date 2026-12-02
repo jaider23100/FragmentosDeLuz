@@ -38,7 +38,9 @@ func _ready() -> void:
 	fondo.color = D.COLOR_FONDO
 	fondo.z_index = -10
 	fondo.position = Vector2(-200, -200)
-	fondo.size = Vector2(D.ANCHO_TILES * TAMANO_TILE + 400, 900)
+	# Los niveles verticales (la torre) definen ALTO_PX; los demás miden 440 px de alto.
+	var alto_px: int = D.get_script_constant_map().get("ALTO_PX", 440)
+	fondo.size = Vector2(D.ANCHO_TILES * TAMANO_TILE + 400, maxi(900, alto_px + 460))
 	fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_agregar(raiz, raiz, fondo)
 	_agregar_paralaje(raiz)

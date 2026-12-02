@@ -60,7 +60,7 @@ func test_partida_nueva_vuelve_a_cero() -> void:
 
 func test_entre_el_nivel_1_y_el_2_se_cuenta_la_historia() -> void:
 	GestorEscenas.nivel_actual = 1
-	assert_eq(GestorEscenas.niveles.size(), 2, "HU-35: la campaña tiene el bosque y las cuevas")
+	assert_eq(GestorEscenas.niveles.size(), 3, "HU-41: la campaña tiene el bosque, las cuevas y la torre")
 	assert_eq(GestorEscenas.destino_tras_nivel(), GestorEscenas.HACIA_CUEVAS,
 		"HU-36: tras el bosque va la pantalla que lleva a las cuevas")
 	var pantalla: PantallaNarrativa = (load(GestorEscenas.HACIA_CUEVAS) as PackedScene).instantiate()
