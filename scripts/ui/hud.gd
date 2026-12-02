@@ -1,6 +1,7 @@
 class_name Hud
 extends CanvasLayer
-## HUD del nivel: corazones, fragmentos y puntaje, más mensajes y textos de carteles (RF-14).
+## HUD del nivel: corazones, fragmentos y puntaje, más mensajes, textos de carteles (RF-14) y la barra
+## de vida del jefe final (HU-43).
 ##
 ## Escucha las señales de EstadoJuego (patrón Observador); nunca consulta el estado en cada cuadro.
 
@@ -19,6 +20,8 @@ var _textura_vacia: AtlasTexture
 @onready var _texto_cartel: PanelContainer = %TextoCartel
 @onready var _etiqueta_cartel: Label = %EtiquetaCartel
 @onready var _timer_mensaje: Timer = $TimerMensaje
+@onready var _jefe: VBoxContainer = %Jefe
+@onready var _barra_jefe: ProgressBar = %BarraJefe
 
 
 func _ready() -> void:
@@ -34,6 +37,9 @@ func _ready() -> void:
 	_on_puntos_cambiados(EstadoJuego.puntos)
 	_mensaje.visible = false
 	_texto_cartel.visible = false
+	_jefe.visible = false
+	# El jefe (grupo «jefe») puede estar más abajo en el árbol: se busca cuando todo el nivel está listo.
+	_conectar_jefe.call_deferred()
 
 
 ## Muestra [param texto] en el centro de la pantalla durante [constant DURACION_MENSAJE] segundos.
@@ -74,3 +80,18 @@ func _on_puntos_cambiados(puntos: int) -> void:
 
 func _on_timer_mensaje_timeout() -> void:
 	_mensaje.visible = false
+
+
+## Muestra la barra del jefe con [param vida] de [param maxima].
+func mostrar_vida_jefe(vida: int, maxima: int) -> void:
+	_barra_jefe.max_value = maxima
+	_barra_jefe.value = vida
+	_jefe.visible = vida > 0
+
+
+func _conectar_jefe() -> void:
+	var jefe: Node = get_tree().get_first_node_in_group("jefe")
+	if jefe == null:
+		return
+	jefe.vida_cambiada.connect(mostrar_vida_jefe)
+	jefe.vencido.connect(func() -> void: _jefe.visible = false)
