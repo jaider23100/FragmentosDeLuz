@@ -89,4 +89,4 @@ Es la misma de la iteración 1. Se agrega una regla: **antes de confirmar el *Sq
 
 ## Cierre (se diligencia al terminar la iteración)
 
-Terminado: __ puntos · Desviación: __ · Causa: __
+Terminado: 20 de 20 puntos (HU-32 a HU-37) · Desviación: 0 · Release `v1.2.0` publicada el 2026-12-02 con el ejecutable; ADR-005 a ADR-007 (#81). PR: #74 a #81. La ronda 1 de playtesting quedó programada para el mismo día sobre la v1.2.0.
