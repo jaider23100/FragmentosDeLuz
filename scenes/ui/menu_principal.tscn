@@ -30,12 +30,12 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -60.0
-offset_top = -68.0
+offset_top = -80.0
 offset_right = 60.0
-offset_bottom = 68.0
+offset_bottom = 80.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 3
 alignment = 1
 
 [node name="Titulo" type="Label" parent="Contenedor"]
@@ -58,6 +58,17 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 8
 text = "Jugar"
+
+[node name="BotonContinuar" type="Button" parent="Contenedor"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Continuar"
+
+[node name="BotonSeleccionar" type="Button" parent="Contenedor"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Seleccionar nivel"
 
 [node name="BotonOpciones" type="Button" parent="Contenedor"]
 unique_name_in_owner = true
@@ -84,6 +95,8 @@ text = "Salir"
 unique_name_in_owner = true
 
 [connection signal="pressed" from="Contenedor/BotonJugar" to="." method="_on_boton_jugar_pressed"]
+[connection signal="pressed" from="Contenedor/BotonContinuar" to="." method="_on_boton_continuar_pressed"]
+[connection signal="pressed" from="Contenedor/BotonSeleccionar" to="." method="_on_boton_seleccionar_pressed"]
 [connection signal="pressed" from="Contenedor/BotonSalir" to="." method="_on_boton_salir_pressed"]
 [connection signal="pressed" from="Contenedor/BotonOpciones" to="." method="_on_boton_opciones_pressed"]
 [connection signal="pressed" from="Contenedor/BotonPuntuaciones" to="." method="_on_boton_puntuaciones_pressed"]
