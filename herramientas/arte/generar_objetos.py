@@ -226,6 +226,18 @@ def puerta(abierta: bool) -> Image.Image:
     return imagen
 
 
+def plataforma_fragil() -> Image.Image:
+    """Plataforma que se derrumba de 32x8 (HU-38): losa de piedra más oscura con grietas visibles."""
+    imagen = Image.new("RGBA", (32, 8), (0, 0, 0, 0))
+    d = ImageDraw.Draw(imagen)
+    d.rectangle([0, 0, 31, 7], fill=COLORES["O"])
+    d.rectangle([1, 1, 30, 6], fill=COLORES["p"])
+    d.line([(1, 1), (30, 1)], fill=COLORES["P"])
+    for a, b in [((6, 1), (9, 6)), ((9, 6), (11, 4)), ((19, 1), (17, 4)), ((17, 4), (21, 6)), ((26, 2), (28, 5))]:
+        d.line([a, b], fill=COLORES["O"])
+    return imagen
+
+
 def tira(cuadros: list[Image.Image]) -> Image.Image:
     ancho, alto = cuadros[0].size
     hoja = Image.new("RGBA", (ancho * len(cuadros), alto), (0, 0, 0, 0))
@@ -248,6 +260,7 @@ def main() -> None:
         "plataforma": [plataforma()],
         "lampara": [lampara(False), lampara(True)],
         "puerta": [puerta(False), puerta(True)],
+        "plataforma_fragil": [plataforma_fragil()],
     }
     for nombre, cuadros in objetos.items():
         tira(cuadros).save(salida / f"{nombre}.png")
