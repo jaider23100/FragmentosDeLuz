@@ -17,8 +17,15 @@ const PAUSA_ANTES_DE_PANTALLA: float = 1.2
 @export var limite_caida_y: float = 520.0
 ## Zona visible del nivel; la cámara del caballero no sale de este rectángulo, en px.
 @export var limites_camara: Rect2i = Rect2i(0, 0, 3840, 440)
+## Color del nivel sin ningún objetivo reunido; blanco = sin oscuridad. Con otro color se agrega un
+## CanvasModulate que se aclara un paso con cada objetivo, hasta el blanco con todos (HU-34).
+@export var color_oscuridad: Color = Color.WHITE
+## Segundos que tarda la cueva en aclararse un paso.
+const DURACION_ACLARAR: float = 0.8
 
 var posicion_inicio: Vector2 = Vector2.ZERO
+
+var _oscuridad: CanvasModulate = null
 
 @onready var _caballero: Caballero = $Caballero
 @onready var _marcador_inicio: Marker2D = $PosicionInicio
@@ -32,6 +39,12 @@ func _ready() -> void:
 	_camara.limit_right = limites_camara.end.x
 	_camara.limit_bottom = limites_camara.end.y
 	EstadoJuego.iniciar_nivel(total_objetivos, nombre_objetivo)
+	if color_oscuridad != Color.WHITE:
+		_oscuridad = CanvasModulate.new()
+		_oscuridad.name = "Oscuridad"
+		_oscuridad.color = color_oscuridad
+		add_child(_oscuridad)
+		EstadoJuego.fragmentos_cambiados.connect(_on_objetivos_cambiados)
 	EstadoJuego.cambiar_fase(EstadoJuego.Fase.JUGANDO)
 	EstadoJuego.jugador_murio.connect(_on_jugador_murio)
 	EstadoJuego.nivel_completado.connect(_on_nivel_completado)
@@ -53,6 +66,16 @@ func _comprobar_caida() -> void:
 		_caballero.reaparecer(EstadoJuego.obtener_punto_reaparicion(posicion_inicio))
 	else:
 		_caballero.cambiar_estado(Caballero.Estado.MUERTO)
+
+
+## Color de la oscuridad con [param reunidos] objetivos: va de [member color_oscuridad] al blanco (HU-34).
+func color_por_avance(reunidos: int) -> Color:
+	return color_oscuridad.lerp(Color.WHITE, clampf(float(reunidos) / float(total_objetivos), 0.0, 1.0))
+
+
+func _on_objetivos_cambiados(reunidos: int) -> void:
+	var aclarar: Tween = create_tween()
+	aclarar.tween_property(_oscuridad, "color", color_por_avance(reunidos), DURACION_ACLARAR)
 
 
 ## Derrota (RN-07): deja ver la animación de muerte y abre la pantalla de derrota.
