@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemigos/morvak.gd" id="1_morvak"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemigos/morvak/morvak.png" id="2_textura"]
+[ext_resource type="PackedScene" path="res://scenes/efectos/halo.tscn" id="3_halo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
+size = Vector2(16, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dano"]
+size = Vector2(14, 26)
+
+[node name="Morvak" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_morvak")
+vida_maxima = 9
+
+[node name="Halo" parent="." instance=ExtResource("3_halo")]
+position = Vector2(0, -20)
+color = Color(0.541, 0.416, 0.69, 1)
+intensidad = 0.45
+escala_base = 2.2
+amplitud_pulso = 0.06
+velocidad_pulso = 1.5
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -20)
+texture = ExtResource("2_textura")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_cuerpo")
+
+[node name="AreaDano" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDano"]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_dano")
+
+[connection signal="body_entered" from="AreaDano" to="." method="_on_area_dano_body_entered"]
+[connection signal="body_exited" from="AreaDano" to="." method="_on_area_dano_body_exited"]
