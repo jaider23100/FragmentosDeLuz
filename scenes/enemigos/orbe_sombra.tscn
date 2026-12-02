@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemigos/orbe_sombra.gd" id="1_orbe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/orbe.png" id="2_textura"]
+[ext_resource type="PackedScene" path="res://scenes/efectos/halo.tscn" id="3_halo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_orbe"]
+radius = 4.0
+
+[node name="OrbeSombra" type="Area2D"]
+collision_layer = 16
+collision_mask = 35
+monitorable = false
+script = ExtResource("1_orbe")
+
+[node name="Halo" parent="." instance=ExtResource("3_halo")]
+color = Color(0.541, 0.416, 0.69, 1)
+intensidad = 0.5
+escala_base = 0.7
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_textura")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_orbe")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
