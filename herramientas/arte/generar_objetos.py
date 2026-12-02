@@ -172,6 +172,22 @@ def santuario(restaurado: bool) -> Image.Image:
     return imagen
 
 
+def plataforma() -> Image.Image:
+    """Plataforma móvil de 48x10 (HU-33): losa de piedra con remaches y cadenas cortas a los lados."""
+    imagen = Image.new("RGBA", (48, 10), (0, 0, 0, 0))
+    d = ImageDraw.Draw(imagen)
+    d.rectangle([0, 2, 47, 9], fill=COLORES["O"])
+    d.rectangle([1, 3, 46, 8], fill=COLORES["P"])
+    d.line([(1, 3), (46, 3)], fill=COLORES["Q"])
+    d.line([(1, 8), (46, 8)], fill=COLORES["p"])
+    for x in range(6, 44, 12):
+        imagen.putpixel((x, 5), COLORES["O"] + (255,))
+        imagen.putpixel((x, 6), COLORES["p"] + (255,))
+    for x in (4, 43):
+        d.line([(x, 0), (x, 2)], fill=COLORES["p"])
+    return imagen
+
+
 def tira(cuadros: list[Image.Image]) -> Image.Image:
     ancho, alto = cuadros[0].size
     hoja = Image.new("RGBA", (ancho * len(cuadros), alto), (0, 0, 0, 0))
@@ -191,6 +207,7 @@ def main() -> None:
         "puas": [dibujar(PUAS)],
         "roca": [roca()],
         "santuario": [santuario(False), santuario(True)],
+        "plataforma": [plataforma()],
     }
     for nombre, cuadros in objetos.items():
         tira(cuadros).save(salida / f"{nombre}.png")

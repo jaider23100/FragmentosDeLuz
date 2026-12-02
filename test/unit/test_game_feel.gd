@@ -17,9 +17,12 @@ func test_perder_un_corazon_sacude_la_camara() -> void:
 	EstadoJuego.recibir_dano(true)
 	assert_almost_eq(camara.trauma, camara.trauma_por_dano, 0.001, "HU-29: el daño suma trauma")
 	camara.agregar_trauma(1.0)
-	seed(20261201)  # azar fijo para que el desplazamiento no salga en 0 por casualidad
-	await wait_physics_frames(2)
-	assert_ne(camara.offset, Vector2.ZERO, "HU-29: la cámara se desplaza mientras dura el trauma")
+	# El desplazamiento es al azar y en un cuadro puede redondearse a 0: se mira durante 10 cuadros.
+	var se_movio: bool = false
+	for i: int in 10:
+		await wait_process_frames(1)
+		se_movio = se_movio or camara.offset != Vector2.ZERO
+	assert_true(se_movio, "HU-29: la cámara se desplaza mientras dura el trauma")
 
 
 func test_recuperar_corazones_no_sacude() -> void:
