@@ -11,6 +11,7 @@ const INTRO: String = "res://scenes/narrativa/intro.tscn"
 const NIVEL: String = "res://scenes/niveles/nivel_bosque.tscn"
 const NIVEL_CUEVAS: String = "res://scenes/niveles/nivel_cuevas.tscn"
 const HACIA_CUEVAS: String = "res://scenes/narrativa/hacia_cuevas.tscn"
+const NIVEL_TORRE: String = "res://scenes/niveles/nivel_torre.tscn"
 const FINAL: String = "res://scenes/narrativa/final.tscn"
 const VICTORIA: String = "res://scenes/ui/victoria.tscn"
 const DERROTA: String = "res://scenes/ui/derrota.tscn"
@@ -26,7 +27,7 @@ const CAPA_FUNDIDO: int = 100
 ## true mientras hay un fundido en curso.
 var en_transicion: bool = false
 ## Escenas de los niveles de la campaña, en orden (el nivel 1 es el primero).
-var niveles: Array[String] = [NIVEL, NIVEL_CUEVAS]
+var niveles: Array[String] = [NIVEL, NIVEL_CUEVAS, NIVEL_TORRE]
 ## Pantalla narrativa que se muestra antes de un nivel al llegar desde el anterior (HU-36).
 ## Clave: número del nivel que empieza. La pantalla abre ese nivel al terminar.
 var narrativas_previas: Dictionary = {2: HACIA_CUEVAS}
