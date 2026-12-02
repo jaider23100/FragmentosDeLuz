@@ -69,6 +69,21 @@ func test_entre_el_nivel_1_y_el_2_se_cuenta_la_historia() -> void:
 	pantalla.free()
 
 
+func test_entre_el_nivel_2_y_el_3_y_al_final_se_cierra_la_historia() -> void:
+	GestorEscenas.nivel_actual = 2
+	assert_eq(GestorEscenas.destino_tras_nivel(), GestorEscenas.HACIA_TORRE,
+		"HU-42: tras las cuevas va la pantalla que lleva a la torre")
+	var hacia_torre: PantallaNarrativa = (load(GestorEscenas.HACIA_TORRE) as PackedScene).instantiate()
+	assert_eq(hacia_torre.escena_siguiente, GestorEscenas.NIVEL_TORRE, "HU-42: esa pantalla abre el nivel 3")
+	hacia_torre.free()
+	GestorEscenas.nivel_actual = 3
+	assert_eq(GestorEscenas.destino_tras_nivel(), GestorEscenas.FINAL, "HU-42: tras vencer a Morvak va el final")
+	var final: PantallaNarrativa = (load(GestorEscenas.FINAL) as PackedScene).instantiate()
+	assert_string_contains(final.textos[0], "Morvak", "HU-42: el final cuenta la derrota de Morvak")
+	assert_eq(final.escena_siguiente, GestorEscenas.VICTORIA, "HU-42: el final lleva a la victoria")
+	final.free()
+
+
 func test_tras_el_ultimo_nivel_sigue_el_final() -> void:
 	var narrativas: Dictionary = GestorEscenas.narrativas_previas
 	GestorEscenas.narrativas_previas = {}

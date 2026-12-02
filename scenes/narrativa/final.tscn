@@ -11,7 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_narrativa")
-textos = Array[String](["Sir Aldric colocó el último fragmento en el altar del santuario.", "El Cristal de Luz brilló de nuevo y su resplandor devolvió la vida al Bosque Marchito.", "Valdoria está a salvo... por ahora. En algún lugar de la sombra, Morvak sigue esperando."])
+textos = Array[String](["Morvak cayó, y su sombra se deshizo en la luz del Cristal.", "Desde el santuario, la luz volvió a cubrir el Bosque Marchito, las Cuevas de Valdoria y la torre en ruinas.", "Sir Aldric, el último guardián, había devuelto la luz a Valdoria. Esta vez, para siempre."])
 escena_siguiente = "res://scenes/ui/victoria.tscn"
 
 [node name="Fondo" type="ColorRect" parent="."]
