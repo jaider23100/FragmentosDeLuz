@@ -10,6 +10,7 @@ const MENU: String = "res://scenes/ui/menu_principal.tscn"
 const INTRO: String = "res://scenes/narrativa/intro.tscn"
 const NIVEL: String = "res://scenes/niveles/nivel_bosque.tscn"
 const NIVEL_CUEVAS: String = "res://scenes/niveles/nivel_cuevas.tscn"
+const HACIA_CUEVAS: String = "res://scenes/narrativa/hacia_cuevas.tscn"
 const FINAL: String = "res://scenes/narrativa/final.tscn"
 const VICTORIA: String = "res://scenes/ui/victoria.tscn"
 const DERROTA: String = "res://scenes/ui/derrota.tscn"
@@ -26,6 +27,9 @@ const CAPA_FUNDIDO: int = 100
 var en_transicion: bool = false
 ## Escenas de los niveles de la campaña, en orden (el nivel 1 es el primero).
 var niveles: Array[String] = [NIVEL, NIVEL_CUEVAS]
+## Pantalla narrativa que se muestra antes de un nivel al llegar desde el anterior (HU-36).
+## Clave: número del nivel que empieza. La pantalla abre ese nivel al terminar.
+var narrativas_previas: Dictionary = {2: HACIA_CUEVAS}
 ## Nivel que se está jugando (1 a niveles.size()).
 var nivel_actual: int = 1
 
@@ -82,10 +86,11 @@ func cargar_nivel(numero: int) -> void:
 	cambiar_escena(ruta_nivel_actual())
 
 
-## Escena que sigue al completar el nivel actual: el siguiente nivel o, tras el último, el final.
+## Escena que sigue al completar el nivel actual: la historia que lleva al siguiente nivel (si la hay),
+## el siguiente nivel o, tras el último, el final (HU-36).
 func destino_tras_nivel() -> String:
 	if nivel_actual < niveles.size():
-		return niveles[nivel_actual]
+		return narrativas_previas.get(nivel_actual + 1, niveles[nivel_actual])
 	return FINAL
 
 

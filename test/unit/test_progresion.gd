@@ -58,10 +58,24 @@ func test_partida_nueva_vuelve_a_cero() -> void:
 	assert_eq(EstadoJuego.total_objetivos, EstadoJuego.TOTAL_FRAGMENTOS, "Y con los 5 fragmentos del nivel 1")
 
 
+func test_entre_el_nivel_1_y_el_2_se_cuenta_la_historia() -> void:
+	GestorEscenas.nivel_actual = 1
+	assert_eq(GestorEscenas.niveles.size(), 2, "HU-35: la campaña tiene el bosque y las cuevas")
+	assert_eq(GestorEscenas.destino_tras_nivel(), GestorEscenas.HACIA_CUEVAS,
+		"HU-36: tras el bosque va la pantalla que lleva a las cuevas")
+	var pantalla: PantallaNarrativa = (load(GestorEscenas.HACIA_CUEVAS) as PackedScene).instantiate()
+	assert_eq(pantalla.escena_siguiente, GestorEscenas.NIVEL_CUEVAS, "HU-36: esa pantalla abre el nivel 2")
+	assert_eq(pantalla.textos.size(), 3, "HU-36: tres textos")
+	pantalla.free()
+
+
 func test_tras_el_ultimo_nivel_sigue_el_final() -> void:
+	var narrativas: Dictionary = GestorEscenas.narrativas_previas
+	GestorEscenas.narrativas_previas = {}
 	GestorEscenas.niveles = ["res://nivel_1.tscn", "res://nivel_2.tscn"] as Array[String]
 	GestorEscenas.nivel_actual = 1
 	assert_eq(GestorEscenas.destino_tras_nivel(), "res://nivel_2.tscn", "HU-32: tras el nivel 1 sigue el nivel 2")
 	assert_eq(GestorEscenas.ruta_nivel_actual(), "res://nivel_1.tscn", "Reintentar recarga el nivel en curso")
 	GestorEscenas.nivel_actual = 2
 	assert_eq(GestorEscenas.destino_tras_nivel(), GestorEscenas.FINAL, "HU-32: tras el último nivel sigue el final")
+	GestorEscenas.narrativas_previas = narrativas
