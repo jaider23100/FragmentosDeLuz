@@ -1,7 +1,7 @@
 # ADR-002: Formato de persistencia `ConfigFile` en `user://config.cfg`
 
 - **Fecha:** 19 de octubre de 2026
-- **Estado:** Aceptada
+- **Estado:** Reemplazada por ADR-005 (1 de diciembre de 2026): la persistencia pasa a user://partida.cfg con formato 2 y migración desde este archivo.
 
 ## Contexto
 
