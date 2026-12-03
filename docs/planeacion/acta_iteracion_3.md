@@ -94,4 +94,4 @@ Es la misma de las iteraciones anteriores: PR revisado con comentario, título d
 
 ## Cierre (se diligencia al terminar la iteración)
 
-Terminado: __ puntos · Desviación: __ · Causa: __
+Terminado: 22 de 22 puntos (HU-38 a HU-44) · Desviación: 0 · Nivel 3, jefe Morvak y final verdadero integrados; PR `perf` #96 con mediciones antes y después (docs/rendimiento). PR: #90 a #96. La ronda 1 de playtesting se hizo el 2026-12-02 sobre la v1.2.0 (docs/playtesting/ronda1).
