@@ -20,7 +20,7 @@ const CAPAS_FONDO: Array = [
 ## Terreno: [columna inicial, columna final, fila superior, fila inferior, estilo]
 const TERRENO: Array = [
 	[0, 47, 25, 29, "pasto"],       # zona 1
-	[48, 50, 28, 29, "tierra"],     # fondo del foso con púas (zona 2)
+	[48, 50, 27, 29, "tierra"],     # fondo del foso con púas (zona 2): 2 bloques de hondo, se sale con un salto simple (PT-01)
 	[51, 199, 25, 29, "pasto"],     # zonas 2 a 4 y comienzo de la 5
 	[208, 239, 25, 29, "pasto"],    # final de la zona 5, después del hueco largo
 	[26, 29, 23, 23, "pasto"],      # plataforma del F1
@@ -54,15 +54,16 @@ const INSTANCIAS: Array = [
 	["res://scenes/objetos/fragmento.tscn", "Objetos", "F5", Vector2(3264, 360), {}],
 	["res://scenes/objetos/roca.tscn", "Objetos", "Roca", Vector2(2560, 390), {}],
 	["res://scenes/objetos/viento.tscn", "Objetos", "Viento", Vector2(1820, 400), {"tamano": Vector2(40, 232)}],
-	["res://scenes/objetos/puas.tscn", "Objetos", "Puas1", Vector2(776, 448), {}],
-	["res://scenes/objetos/puas.tscn", "Objetos", "Puas2", Vector2(792, 448), {}],
-	["res://scenes/objetos/puas.tscn", "Objetos", "Puas3", Vector2(808, 448), {}],
+	["res://scenes/objetos/puas.tscn", "Objetos", "Puas1", Vector2(776, 432), {}],
+	["res://scenes/objetos/puas.tscn", "Objetos", "Puas2", Vector2(792, 432), {}],
+	["res://scenes/objetos/puas.tscn", "Objetos", "Puas3", Vector2(808, 432), {}],
 	["res://scenes/objetos/puas.tscn", "Objetos", "Puas4", Vector2(3160, 400), {}],
 	["res://scenes/objetos/puas.tscn", "Objetos", "Puas5", Vector2(3176, 400), {}],
 	["res://scenes/objetos/puas.tscn", "Objetos", "Puas6", Vector2(3400, 400), {}],
 	["res://scenes/objetos/puas.tscn", "Objetos", "Puas7", Vector2(3416, 400), {}],
 	["res://scenes/objetos/cartel.tscn", "Objetos", "Cartel1", Vector2(80, 400), {"texto": "CARTEL_1"}],
-	["res://scenes/objetos/cartel.tscn", "Objetos", "Cartel2", Vector2(860, 400), {"texto": "CARTEL_2"}],
+	# El cartel del doble salto va antes del foso del barranco, no después (PT-01, ronda 1).
+	["res://scenes/objetos/cartel.tscn", "Objetos", "Cartel2", Vector2(700, 400), {"texto": "CARTEL_2"}],
 	["res://scenes/objetos/cartel.tscn", "Objetos", "Cartel3", Vector2(1760, 400), {"texto": "CARTEL_3"}],
 	["res://scenes/objetos/santuario.tscn", "Objetos", "Santuario", Vector2(3780, 400), {}],
 	["res://scenes/jugador/caballero.tscn", ".", "Caballero", INICIO, {}],
