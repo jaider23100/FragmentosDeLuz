@@ -6,6 +6,23 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+## [2.0.0] - 2026-12-04
+
+### Añadido
+- Plataformas que se derrumban: tiemblan al pisarlas, caen y vuelven a su lugar a los 3 s (HU-38).
+- Orbe de sombra: proyectil que quita 1 corazón y se destruye con la espada o al chocar (HU-39).
+- Morvak, el jefe final, con 3 fases cada vez más rápidas; solo recibe daño cuando queda vulnerable (HU-40).
+- Nivel 3 · Torre de Morvak: ascenso vertical con losas que caen, viento, plataforma vertical y la sala del jefe (HU-41).
+- Historia de la subida a la torre y final verdadero al vencer a Morvak (HU-42).
+- Barra de vida del jefe en el HUD (HU-43).
+
+### Cambiado
+- Las escenas se cargan en segundo plano durante el fundido y, desde las pantallas de historia, mientras se lee: el peor cuadro de la transición al nivel 3 baja de unos 268 ms a unos 13 ms con V-Sync desactivada (HU-44).
+
+### Corregido
+- Nivel 1: del foso con púas del barranco ya se sale con un salto simple, y el cartel que enseña el doble salto está antes del foso (HU-45, hallazgo PT-01 de la ronda 1).
+- Nivel 2: hay un checkpoint antes del abismo y la segunda plataforma móvil deja la galería al alcance de un salto simple (HU-46, hallazgo PT-02 de la ronda 1).
+
 ## [1.2.0] - 2026-12-02
 
 ### Añadido
