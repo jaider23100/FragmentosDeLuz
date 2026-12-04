@@ -1,0 +1,91 @@
+@startuml clases_v2
+title Clases nuevas de la versión 2.0.0
+skinparam classAttributeIconSize 0
+hide empty members
+
+class Node2D
+class Nivel {
+  +total_objetivos: int
+  +nombre_objetivo: String
+  +limite_caida_y: float
+  +limites_camara: Rect2i
+  +color_oscuridad: Color
+  +color_por_avance(reunidos: int): Color
+  -_on_nivel_completado(puntaje_final: int)
+  -_on_jugador_murio()
+}
+Node2D <|-- Nivel
+Nivel <|-- NivelBosque
+Nivel <|-- NivelCuevas
+Nivel <|-- NivelTorre
+
+class Enemigo {
+  +vida_maxima: int
+  +recibir_golpe()
+  +morir()
+}
+class Morvak {
+  +rango_activacion: float
+  +amplitud_vuelo: float
+  +tiempo_entre_ataques: float
+  +tiempo_vulnerable: float
+  +velocidad_orbe: float
+  +estado: Estado
+  +fase: int
+  +iniciar_combate()
+  +atacar(objetivo: Vector2): Array[OrbeSombra]
+  .. «signal» ..
+  combate_iniciado
+  vida_cambiada(vida, maxima)
+  fase_cambiada(fase)
+  vencido
+}
+Enemigo <|-- Morvak
+class OrbeSombra {
+  +velocidad: Vector2
+  +duracion: float
+}
+Area2D <|-- OrbeSombra
+Morvak ..> OrbeSombra : instancia
+
+class PlataformaMovil {
+  +recorrido: Vector2
+  +duracion: float
+  +pausa: float
+}
+AnimatableBody2D <|-- PlataformaMovil
+class PlataformaDerrumbe {
+  +tiempo_temblor: float
+  +tiempo_reaparecer: float
+}
+StaticBody2D <|-- PlataformaDerrumbe
+class Lampara {
+  +encender(): bool
+}
+Area2D <|-- Lampara
+
+class CamaraSacudida {
+  +trauma_por_dano: float
+  +decaimiento: float
+  +desplazamiento_maximo: Vector2
+}
+Camera2D <|-- CamaraSacudida
+class Halo {
+  +intensidad: float
+  +amplitud_pulso: float
+  +velocidad_pulso: float
+}
+Sprite2D <|-- Halo
+class HumoSombra
+CPUParticles2D <|-- HumoSombra
+Enemigo ..> HumoSombra : instancia al morir
+
+class SeleccionNivel {
+  +mostrar(cantidad: int, desbloqueado: int)
+}
+class Puntuaciones {
+  +mostrar(puntajes: Array[int])
+}
+Control <|-- SeleccionNivel
+Control <|-- Puntuaciones
+@enduml

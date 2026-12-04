@@ -87,7 +87,7 @@ Cada sesión se anota con los datos que entrega el observador, tal como quedaron
 
 - **PT-01 (barranco), corrección efectiva en lo que se buscaba.** En la ronda 1, 2 de 5 testers no terminaron el nivel 1. En la ronda 2 lo terminaron los 5. El barranco sigue siendo la zona con más muertes (3 de 5 testers), pero ya no impide terminar el nivel: del foso se sale con un salto simple.
 - **PT-02 (abismo), mejora parcial.** En la ronda 1 murieron en el abismo 2 de los 3 testers que llegaron al nivel 2. En la ronda 2 murió 1 (P9, con 2 caídas) de los 3 que se sabe que llegaron. Con el checkpoint nuevo, esas caídas ya no obligan a repetir la zona 1.
-- **SUS sin cambio significativo:** 48,0 en la ronda 1 y 49,0 en la ronda 2. Sigue por debajo de 68, así que **RNF-03 no se cumple**. Las correcciones quitaron bloqueos, pero no cambiaron la percepción general de usabilidad. Con 5 testers por ronda, una diferencia de 1 punto no es concluyente.
+- **SUS sin cambio significativo:** 48,0 en la ronda 1 y 49,0 en la ronda 2. Sigue por debajo de 68, así que **RNF-04 no se cumple**. Las correcciones quitaron bloqueos, pero no cambiaron la percepción general de usabilidad. Con 5 testers por ronda, una diferencia de 1 punto no es concluyente.
 - **Calidad de los datos:** las mejoras del kit funcionaron en parte. No hubo SUS en línea recta y se anotó la cantidad de muertes en P9, P10 y P11. Siguieron sin tomarse los tiempos, las edades y respuestas abiertas con contenido.
 
 ## Hallazgos de la ronda 2
@@ -100,5 +100,5 @@ Se usa la misma escala de severidad de la ronda 1.
 |---|---|---|---|---|---|
 | PT-06 | Dos testers terminaron el nivel 1 y no lograron continuar al nivel 2 con Continuar (T4). La causa no se anotó: no se sabe si no vieron el botón o si no apareció. | P7, P8 | Media | Investigar con una sesión observada y, si es de visibilidad, destacar Continuar en el menú | Trabajo futuro (no alcanza en la v2.0.0) |
 | PT-07 | El barranco sigue siendo la zona con más muertes, aunque ya no impide terminar el nivel. | P7, P8, P10 | Baja | Señal visual del foso o un enemigo menos cerca | Trabajo futuro |
-| PT-08 | El SUS sigue en 49,0, por debajo de 68 (RNF-03 no se cumple). | Todos | Media | Ayudas de controles en pantalla y tutorial más guiado; medir otra vez | Trabajo futuro |
+| PT-08 | El SUS sigue en 49,0, por debajo de 68 (RNF-04 no se cumple). | Todos | Media | Ayudas de controles en pantalla y tutorial más guiado; medir otra vez | Trabajo futuro |
 | PT-09 | Las púas del ascenso del nivel 2 (zona 4) causaron 2 muertes. | P11 | Baja | Revisar la distancia del salto sobre las púas | Trabajo futuro |

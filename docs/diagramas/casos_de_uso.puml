@@ -1,5 +1,5 @@
 @startuml casos_de_uso
-title Diagrama de casos de uso: Fragmentos de Luz
+title Diagrama de casos de uso: Fragmentos de Luz v2.0.0
 left to right direction
 skinparam actorStyle awesome
 skinparam usecase {
@@ -28,6 +28,12 @@ rectangle "Fragmentos de Luz" {
   usecase "Salir al menú" as SM
   usecase "CU-07 Consultar créditos" as CU07
   usecase "CU-08 Cargar datos guardados" as CU08
+  usecase "CU-09 Cambiar de nivel" as CU09
+  usecase "Guardar progreso" as GPR
+  usecase "Ver historia entre niveles" as VH
+  usecase "CU-10 Continuar o seleccionar nivel" as CU10
+  usecase "CU-11 Consultar puntuaciones" as CU11
+  usecase "CU-12 Enfrentar al jefe" as CU12
 }
 
 J --> CU01
@@ -37,6 +43,10 @@ J --> CU04
 J --> CU05
 J --> CU06
 J --> CU07
+J --> CU09
+J --> CU10
+J --> CU11
+J --> CU12
 
 CU01 ..> VI : <<incluir>>
 RD .> CU03 : <<extender>>
@@ -48,6 +58,12 @@ RN .> CU06 : <<extender>>
 CU05 .> CU06 : <<extender>>
 SM .> CU06 : <<extender>>
 
+CU09 ..> GPR : <<incluir>>
+CU09 ..> VH : <<incluir>>
+CU10 ..> CU08 : <<incluir>>
+CU11 ..> CU08 : <<incluir>>
+RD .> CU12 : <<extender>>
+GPR --> SA
 GP --> SA
 GC --> SA
 CU08 <-- SA
