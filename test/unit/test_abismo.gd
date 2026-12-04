@@ -1,6 +1,6 @@
 extends GutTest
 ## Pruebas de la corrección del abismo del nivel 2 (HU-46, hallazgo PT-02 de la ronda 1).
-## En la ronda 1 murieron ahí los dos testers que llegaron al nivel 2: no había checkpoint antes del
+## En la ronda 1 murieron ahí 2 de los 3 testers que llegaron al nivel 2: no había checkpoint antes del
 ## abismo y, en su punto más lejano, la segunda plataforma quedaba a 74 px de la galería.
 
 const EscenaCuevas: PackedScene = preload("res://scenes/niveles/nivel_cuevas.tscn")
