@@ -79,7 +79,7 @@ Cada sesión se anota con los datos que entrega el observador, tal como quedaron
 ## Análisis
 
 - **Tareas:** T1 y T3 las completaron los 5. T2 (terminar el nivel 1) y T4 (continuar al nivel 2) las completaron 3 de 5, y son las mismas 3 personas. T4 depende de T2: sin terminar el nivel 1, el nivel 2 no está desbloqueado.
-- **Muertes:** todas las anotadas están en dos zonas: N1·Z2 Barranco (P1, P2, P3) y N2·Z2 Abismo (P4, P5). Los dos testers que llegaron al nivel 2 murieron en el abismo. El número de muertes por zona no se anotó (sin dato).
+- **Muertes:** todas las anotadas están en dos zonas: N1·Z2 Barranco (P1, P2, P3) y N2·Z2 Abismo (P4, P5). De los 3 testers que llegaron al nivel 2 (P2, P4, P5), 2 murieron en el abismo. El número de muertes por zona no se anotó (sin dato).
 - **SUS:** promedio **48,0** con los 5 (mínimo 42,5, máximo 55,0). Está por debajo de 68, el promedio de referencia del SUS. P3 y P4 respondieron en línea recta (todos los ítems iguales); sin ellos el promedio es **46,7**. La conclusión es la misma con y sin ellos: la usabilidad percibida es baja.
 - **Datos cualitativos:** ningún tester dejó frases ni respuestas abiertas con contenido («nada», «ninguno»). Las conclusiones salen de lo observado (tareas y muertes), no de opiniones.
 - **Límites de esta ronda:** no se tomaron tiempos, ayudas, cantidad de muertes ni datos generales (edad y experiencia).
@@ -91,7 +91,7 @@ Escala de severidad: **alta** (impide terminar una tarea), **media** (la dificul
 | ID | Hallazgo | Testers | Severidad | Cambio propuesto | Issue / PR |
 |---|---|---|---|---|---|
 | PT-01 | El foso con púas del barranco (nivel 1, zona 2) es donde mueren casi todos; 2 de 5 no terminaron el nivel 1. El cartel que enseña el doble salto y la embestida está **después** del foso (x = 860), así que el jugador lo enfrenta sin saber usarlos. | P1, P2, P3 | Alta | Mover el cartel 2 antes del foso y hacer el foso más fácil de leer y de cruzar (por definir en el acta 4) | Pendiente (acta it. 4) |
-| PT-02 | El abismo de las cuevas (nivel 2, zona 2) mató a los dos testers que llegaron al nivel 2. No hay checkpoint antes del abismo (el primero está en x = 1420, después), así que cada caída hace repetir la zona 1. | P4, P5 | Media | Checkpoint antes del abismo y plataformas móviles más fáciles de alcanzar (por definir en el acta 4) | Pendiente (acta it. 4) |
+| PT-02 | El abismo de las cuevas (nivel 2, zona 2) mató a 2 de los 3 testers que llegaron al nivel 2. No hay checkpoint antes del abismo (el primero está en x = 1420, después), así que cada caída hace repetir la zona 1. | P4, P5 | Media | Checkpoint antes del abismo y plataformas móviles más fáciles de alcanzar (por definir en el acta 4) | Pendiente (acta it. 4) |
 | PT-03 | La usabilidad percibida es baja: SUS 48,0 (46,7 sin respuestas en línea recta), por debajo de 68. | Todos | Media | Se espera que PT-01 y PT-02 la suban; se vuelve a medir en la ronda 2 | Ronda 2 |
 | PT-04 | Protocolo: T4 depende de terminar T2, así que quien falla T2 falla T4 sin que se mida «Continuar». | P1, P3 | Baja | Ronda 2: si no termina el nivel 1, T4 se mide con Continuar hasta el nivel en que quedó | Kit ronda 2 |
 | PT-05 | Protocolo: 2 de 5 SUS en línea recta y casi sin datos cualitativos ni tiempos. | P3, P4 | Baja | Ronda 2: el observador revisa la hoja al recibirla y pide releer las frases (sin sugerir respuestas), anota tiempos y repite las preguntas abiertas en voz alta | Kit ronda 2 |
