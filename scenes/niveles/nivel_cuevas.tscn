@@ -63,6 +63,9 @@ position = Vector2(3000, 300)
 
 [node name="Objetos" type="Node2D" parent="."]
 
+[node name="CheckpointAbismo" parent="Objetos" instance=ExtResource("5_q3v0u")]
+position = Vector2(800, 393)
+
 [node name="Checkpoint1" parent="Objetos" instance=ExtResource("5_q3v0u")]
 position = Vector2(1420, 393)
 
@@ -85,8 +88,8 @@ duracion = 2.2
 
 [node name="Plataforma2" parent="Objetos" instance=ExtResource("7_qheau")]
 position = Vector2(1150, 392)
-recorrido = Vector2(112, 0)
-duracion = 1.8
+recorrido = Vector2(144, 0)
+duracion = 2.5
 
 [node name="Plataforma3" parent="Objetos" instance=ExtResource("7_qheau")]
 position = Vector2(2680, 392)

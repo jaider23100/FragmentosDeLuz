@@ -46,13 +46,15 @@ const INSTANCIAS: Array = [
 	["res://scenes/enemigos/murcielago.tscn", "Enemigos", "Murcielago1", Vector2(1700, 320), {}],
 	["res://scenes/enemigos/murcielago.tscn", "Enemigos", "Murcielago2", Vector2(2050, 300), {}],
 	["res://scenes/enemigos/murcielago.tscn", "Enemigos", "Murcielago3", Vector2(3000, 300), {}],
+	# Checkpoint antes del abismo: si cae, no repite la zona 1 (PT-02, ronda 1).
+	["res://scenes/objetos/checkpoint.tscn", "Objetos", "CheckpointAbismo", Vector2(800, 393), {}],
 	["res://scenes/objetos/checkpoint.tscn", "Objetos", "Checkpoint1", Vector2(1420, 393), {}],
 	["res://scenes/objetos/checkpoint.tscn", "Objetos", "Checkpoint2", Vector2(2330, 393), {}],
 	["res://scenes/objetos/lampara.tscn", "Objetos", "Lampara1", Vector2(520, 352), {}],
 	["res://scenes/objetos/lampara.tscn", "Objetos", "Lampara2", Vector2(1940, 176), {}],
 	["res://scenes/objetos/lampara.tscn", "Objetos", "Lampara3", Vector2(2790, 256), {}],
 	["res://scenes/objetos/plataforma_movil.tscn", "Objetos", "Plataforma1", Vector2(936, 400), {"recorrido": Vector2(128, 0), "duracion": 2.2}],
-	["res://scenes/objetos/plataforma_movil.tscn", "Objetos", "Plataforma2", Vector2(1150, 392), {"recorrido": Vector2(112, 0), "duracion": 1.8}],
+	["res://scenes/objetos/plataforma_movil.tscn", "Objetos", "Plataforma2", Vector2(1150, 392), {"recorrido": Vector2(144, 0), "duracion": 2.5}],  # llega a 42 px de la galería: salto simple (PT-02)
 	["res://scenes/objetos/plataforma_movil.tscn", "Objetos", "Plataforma3", Vector2(2680, 392), {"recorrido": Vector2(0, -128), "duracion": 2.4}],
 	["res://scenes/objetos/viento.tscn", "Objetos", "Viento", Vector2(1820, 400), {"tamano": Vector2(40, 232)}],
 	["res://scenes/objetos/puas.tscn", "Objetos", "Puas1", Vector2(2600, 400), {}],
