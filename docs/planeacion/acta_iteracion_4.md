@@ -84,4 +84,4 @@ Es la misma de las iteraciones anteriores: el PR se revisa con comentario, el t�
 
 ## Cierre (se diligencia al terminar la iteración)
 
-Terminado: __ puntos · Desviación: __ · Causa: __
+Terminado: 15 de 15 puntos (HU-45 a HU-50; HU-50 se cierra con la entrega del PDF) · Desviación: dentro de HU-50 la validación externa del manual técnico no quedó registrada (Anexo H) y los casos de prueba funcionales quedaron en 20 de los 30 pedidos · Causa: el plazo de entrega; la ronda 2 de playtesting ocupó el tiempo disponible con personas externas, y los datos de la validación no se registraron antes de exportar el documento.
