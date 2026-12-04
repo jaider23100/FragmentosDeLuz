@@ -1,0 +1,30 @@
+@startuml ds05_cambio_nivel
+title DS-05: completar un nivel, guardar el progreso y pasar al siguiente
+autonumber
+actor Jugador
+participant "Santuario o salida\n(santuario.gd)" as S
+participant "EstadoJuego" as E
+participant "Nivel\n(nivel.gd)" as N
+participant "GestorEscenas" as G
+participant "GestorGuardado" as GG
+participant "PantallaNarrativa\n(hacia_cuevas.tscn)" as P
+participant "ResourceLoader" as R
+
+Jugador -> S : toca con el objetivo completo
+S -> E : intentar_restaurar() → puede_ganar()
+E -> E : completar_nivel()\npuntos_campana = puntaje final (RN-13)
+E --> N : nivel_completado(puntaje_final)
+N -> G : completar_nivel_actual()
+G -> GG : desbloquear_nivel(nivel_actual + 1) (RN-12)
+GG -> GG : guardar() en user://partida.cfg
+G -> G : cambiar_escena(destino_tras_nivel())
+G -> R : load_threaded_request(pantalla narrativa)
+G -> P : change_scene_to_packed() tras el fundido
+P -> G : precargar(escena_siguiente)
+G -> R : load_threaded_request(nivel siguiente)
+Jugador -> P : Enter en el último texto
+P -> G : cambiar_escena(nivel siguiente)
+G -> R : load_threaded_get() (ya cargado)
+G -> N : abre el nivel siguiente
+N -> E : iniciar_nivel(objetivos)\npuntos = puntos_campana
+@enduml

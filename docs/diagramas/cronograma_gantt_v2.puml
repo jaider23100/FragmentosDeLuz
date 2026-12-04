@@ -1,0 +1,29 @@
+@startgantt cronograma_v2
+title Cronograma del parcial final (1-4 dic. 2026)
+language es
+scale 2
+printscale daily zoom 6
+Project starts 2026-12-01
+
+-- Iteración 1: pulido, buses y guardado --
+[Acta de la iteración 1] starts 2026-12-01 and lasts 1 day
+[HU-24 a HU-31] starts 2026-12-01 and lasts 1 day
+[H-05 Release v1.1.0] happens 2026-12-01
+
+-- Iteración 2: varios niveles y nivel 2 --
+[HU-32 a HU-37 y ADR-005 a ADR-007] starts 2026-12-02 and lasts 1 day
+[H-06 Release v1.2.0] happens 2026-12-02
+[Ronda 1 de playtesting (v1.2.0)] starts 2026-12-02 and lasts 1 day
+
+-- Iteración 3: nivel 3, jefe y optimización --
+[HU-38 a HU-44] starts 2026-12-02 and lasts 1 day
+[H-07 Juego completo en main] happens 2026-12-02
+[Registro de la ronda 1 y acta de la iteración 4] starts 2026-12-03 and lasts 1 day
+
+-- Iteración 4: correcciones, ronda 2 y entrega --
+[HU-45 a HU-48] starts 2026-12-04 and lasts 1 day
+[H-08 Release v2.0.0] happens 2026-12-04
+[Ronda 2 de playtesting (v2.0.0)] starts 2026-12-04 and lasts 1 day
+[Documento 2.0 y video] starts 2026-12-04 and lasts 1 day
+[H-09 Entrega (4 dic., 6:00 p. m.)] happens 2026-12-04
+@endgantt

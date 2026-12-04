@@ -1,0 +1,14 @@
+@startuml de05_morvak
+title DE-05: Morvak (jefe final)
+hide empty description
+[*] --> ESPERA
+ESPERA --> FLOTANDO : el caballero está a menos de rango_activacion\n/ combate_iniciado
+FLOTANDO --> ATACANDO : pasa la duración de vuelo\n/ lanza los orbes de la fase
+ATACANDO --> VULNERABLE : pasan 0,5 s
+VULNERABLE --> FLOTANDO : pasa tiempo_vulnerable
+VULNERABLE --> HERIDO : golpe de espada [vida > 0]\n/ vida_cambiada; fase_cambiada si pierde un tercio
+VULNERABLE --> VENCIDO : golpe de espada [vida == 0]\n/ vencido, completar_nivel()
+HERIDO --> FLOTANDO : pasan 0,4 s
+VENCIDO --> [*]
+note right of FLOTANDO : Solo en VULNERABLE recibe daño.\nCada fase acorta el vuelo (0,5 s)\ny la vulnerabilidad (0,3 s) y suma un orbe.
+@enduml
