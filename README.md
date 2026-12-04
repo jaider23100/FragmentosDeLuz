@@ -8,7 +8,8 @@ Morvak, el Hechicero de Sombra, robó el Cristal de Luz de Valdoria. Como Sir Al
 
 - Release v2.0.0 (ejecutable de Windows): https://github.com/jaider23100/FragmentosDeLuz/releases/tag/v2.0.0
 - Tablero del proyecto: https://github.com/users/jaider23100/projects/4
-- Video demo de la v2.0.0: se agrega aquí al publicarlo.
+- Video demo de la v2.0.0 (adjunto a la release): https://github.com/jaider23100/FragmentosDeLuz/releases/download/v2.0.0/FragmentosDeLuz_v2.0.0_demo.mp4
+- Documento del parcial final (versión 2.0): [docs/ParcialFinal_Grupo2_FragmentosDeLuz.pdf](docs/ParcialFinal_Grupo2_FragmentosDeLuz.pdf)
 - Documento del parcial final: `docs/ParcialFinal_Grupo2_FragmentosDeLuz.pdf` (se agrega con la entrega).
 
 ## Integrantes
